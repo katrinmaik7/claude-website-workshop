@@ -59,7 +59,7 @@ Allocate visual emphasis according to decision value. A researched comparison, o
 
 ## Implementation profile
 
-For the Express path, build a static one-page site with semantic HTML, CSS, and minimal JavaScript. It must work locally without a build step or external code and font CDNs. The only permitted third-party code is GSAP and its ScrollTrigger plugin, copied into `site-v1/assets/vendor/gsap/` and loaded from there to implement the export's `Motion system` (see **Motion**).
+For the Express path, build a static one-page site with semantic HTML, CSS, and minimal JavaScript. It must work locally without a build step or external code and font CDNs. The only permitted third-party code is GSAP (with ScrollTrigger and SplitText) and Lenis, copied into `site-v1/assets/vendor/` and loaded from there to implement the export's `Motion system` (see **Motion**).
 
 For the Full path, follow the approved page architecture. Prefer the same static approach unless the approved requirements genuinely need another implementation. Do not reduce a required multi-page journey or integration merely to fit a preferred stack.
 
@@ -77,7 +77,9 @@ site-v1/
 ├── scripts/
 │   └── main.js
 └── assets/
-    └── vendor/gsap/    gsap.min.js, ScrollTrigger.min.js
+    └── vendor/
+        ├── gsap/       gsap.min.js, ScrollTrigger.min.js, SplitText.min.js
+        └── lenis/      lenis.min.js, lenis.css
 ```
 
 Create `archetypes.css` for the reusable section types of the block 05 recipe and the accordion pattern; keep section-specific exceptions in `sections.css`. Create only files the website actually uses. Keep strategy and Visual Direction inputs in their existing locations; do not duplicate or edit them inside `site-v1/`.
@@ -182,12 +184,16 @@ CSS custom properties cannot be used directly in standard media-query conditions
 
 The export's `Motion system` (inside `09`) is part of the approved visual direction, not an optional extra. Implement it on top of the finished static design:
 
-- **Library.** Use GSAP 3 with ScrollTrigger, copied locally. In `/build`, download once with `curl` from `https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js` and `https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js` into `site-v1/assets/vendor/gsap/`, and load them with local `<script defer>` tags before `scripts/main.js`. Never load them from a CDN at runtime. If the download fails, implement the same reveals with CSS transitions and `IntersectionObserver`, and record the fallback in `09-build-notes.md`.
+- **Libraries.** Use GSAP 3.13 with ScrollTrigger and SplitText for reveals, and Lenis for smooth scroll, all copied locally. In `/build`, download them once with `curl`:
+  - `https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js`, `…/ScrollTrigger.min.js` and `…/SplitText.min.js` into `site-v1/assets/vendor/gsap/`;
+  - `https://unpkg.com/lenis@1.3.4/dist/lenis.min.js` and `https://unpkg.com/lenis@1.3.4/dist/lenis.css` into `site-v1/assets/vendor/lenis/`.
+
+  Load them with local `<script defer>` tags (and the Lenis stylesheet) before `scripts/main.js`; never from a CDN at runtime. Connect Lenis to ScrollTrigger (`lenis.on('scroll', ScrollTrigger.update)` and drive `lenis.raf` from `gsap.ticker`). Enable Lenis only on fine-pointer desktops without `prefers-reduced-motion`; touch devices keep native scroll. Re-split SplitText lines after fonts load and on width changes. If a download fails, keep native scroll and implement the same reveals with CSS transitions and `IntersectionObserver`, and record the fallback in `09-build-notes.md`.
 - **Brand calibration.** Translate every `How this brand translates into motion` line: territory → character, keywords → feel, tension → rhythm, density and white space → tempo, shapes → easing, `Color in motion` → curtain, mask, and detail colors from the palette tokens, `Limits` → what motion must never evoke. Choose durations, distances, and easings inside the exported scale and centralize them as tokens (CSS custom properties plus one `MOTION` object in `main.js`).
-- **Language.** Apply the eight groups that the page actually has: page load, typography (line-by-line headline reveals in an overflow-hidden wrapper), scroll reveals with stagger and hierarchy, image clip-path reveals from scale 1.05 to 1, hover and micro-interactions, navigation, and subtle desktop-only parallax. A one-page Express site has no page transitions; skip that group and record it.
+- **Language.** Apply the eight groups that the page actually has: page load, typography (line-by-line headline reveals in an overflow-hidden wrapper; long editorial paragraphs may fill in line by line with a scroll-scrubbed line mask, never faster than reading), scroll reveals with stagger and hierarchy plus weighted smooth scroll, image clip-path reveals from scale 1.05 to 1 or an inset frame opening to full bleed as large images scroll in, hover and micro-interactions, navigation, and subtle desktop-only parallax. A one-page Express site has no page transitions; skip that group and record it.
 - **Safety.** Animate only `transform`, `opacity`, and `clip-path`. Every element's final state is the static design. Content and actions are fully visible and usable without JavaScript, when GSAP fails to load, and under `prefers-reduced-motion: reduce` (no motion, final state at once). Clean up ScrollTriggers and listeners, and never delay the primary action.
 - **Not a generic AI site.** The default motion of generated sites is the same fade-up on every element, one duration and one ease everywhere, bouncing or springy curves, and everything animating at once. Avoid all of it. Choreograph by hierarchy and by section archetype: headlines split into lines and rise through a mask, images open with a clip-path curtain in the palette's Primary, body copy follows with a short stagger, and quiet sections stay almost still. Give the page one signature motion moment derived from the brand lines (for example the hero headline reveal or the colour-band curtain) and keep every other effect smaller than it.
-- **Reference sites.** The motion references named in the export's `Motion system` (currently `madeinevolve.com/services`) set the level and character of the motion only: timing, masks, reveal order, restraint. Never copy their design, layout, colour, typography, or content.
+- **Reference sites.** The motion references listed in the export's `Motion system` line `Reference for the motion language, not for design or content: …` (one or more sites separated by `·`) set the level and character of the motion only: timing, masks, reveal order, restraint. Never copy their design, layout, colour, typography, or content.
 
 Record in `09-build-notes.md` the motion tokens, which groups were applied or skipped and why, and the reduced-motion and no-JavaScript checks.
 

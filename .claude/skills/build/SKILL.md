@@ -106,7 +106,7 @@ Do not show the plan for approval or wait; continue straight to the build. Keep 
 
 - Record the short intentional design statement required by `WEBSITE-QUALITY.md`, then follow its Shape → Build → Audit → Polish and harden loop. Do not create a separate design document.
 - Create the website only inside the active session's `site-v1/`.
-- For an Express session, build a static one-page site with semantic HTML, CSS, and minimal JavaScript. No framework, build step, external code CDN, or font CDN. The one exception is GSAP with ScrollTrigger for the `Motion system`: download it once with `curl` into `site-v1/assets/vendor/gsap/` and load it locally, as described in **Motion** in `WEBSITE-QUALITY.md`; if the download fails, use the CSS and `IntersectionObserver` fallback and record it.
+- For an Express session, build a static one-page site with semantic HTML, CSS, and minimal JavaScript. No framework, build step, external code CDN, or font CDN. The one exception is GSAP (ScrollTrigger, SplitText) and Lenis for the `Motion system`: download them once with `curl` into `site-v1/assets/vendor/` and load them locally, as described in **Motion** in `WEBSITE-QUALITY.md`; if the download fails, use the CSS and `IntersectionObserver` fallback and record it.
 - Implement the export's `Motion system` on top of the finished static design: brand-calibrated tokens, the applicable motion groups, `prefers-reduced-motion`, and full visibility without JavaScript.
 - For a Full session, implement the approved architecture with the simplest maintainable approach that supports its actual requirements.
 - Centralize reusable visual values in `site-v1/styles/tokens.css` and follow the token, visual translation, asset, responsive, accessibility, and verification rules in `WEBSITE-QUALITY.md`.
@@ -151,7 +151,7 @@ Include:
 - `Copy findings for /review`;
 - missing content, proof, assets, licenses, and integrations;
 - image slots with purpose, aspect ratio, and the prohibited treatments from block 08;
-- motion: the tokens, the groups applied or skipped and why, how GSAP was supplied (local copy or fallback), and the reduced-motion and no-JavaScript checks;
+- motion: the tokens, the groups applied or skipped and why, how GSAP and Lenis were supplied (local copies or fallback), and the reduced-motion and no-JavaScript checks;
 - responsive, interaction, accessibility, contrast, and visual checks performed;
 - exact viewport sizes inspected, wireframe deviations, visible layout defects found, and fixes applied;
 - checks not performed and known limitations;

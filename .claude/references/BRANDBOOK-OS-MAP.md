@@ -544,8 +544,10 @@ Justo después de la instrucción de salida, sin separador `---`, viene
 documento. Partes, en este orden:
 
 1. **Intro** (fija): *elegant, minimal, editorial, cinematic and fluid*.
-2. **Referencia** (fija): `_Reference for the motion language, not for design or content: madeinevolve.com/services_`
-   — solo para el lenguaje de movimiento, nunca para diseño ni contenido.
+2. **Referencias:** `_Reference for the motion language, not for design or content: <web> · <web> · …_`
+   — hoy `madeinevolve.com/services · simplestudio.is · pda.archi/en`. Puede haber una
+   o varias webs separadas por `·`; exports anteriores traen solo la primera. Solo
+   marcan el carácter del movimiento, nunca el diseño ni el contenido.
 3. **`How this brand translates into motion`** — una línea por cada respuesta
    que exista (las que faltan no salen):
 
@@ -566,7 +568,7 @@ documento. Partes, en este orden:
 5. **`Motion language`** (fijo), 8 grupos: Page load · Typography · Scroll ·
    Images · Hover and micro-interactions · Page transitions · Navigation · Parallax.
 6. **`Technical requirements`** (fijo): reutilizar el sistema de animación
-   existente o GSAP + ScrollTrigger; durations y easings centralizados;
+   existente o GSAP + ScrollTrigger (SplitText para líneas) y Lenis para el scroll suave; durations y easings centralizados;
    `prefers-reduced-motion`; animar solo transform, opacity y clip-path; limpiar
    ScrollTriggers y listeners; accesibilidad y SEO intactos.
 7. **Objetivo** (fijo, en negrita): web de agencia digital internacional de primer

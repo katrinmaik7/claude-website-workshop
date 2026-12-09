@@ -182,7 +182,7 @@ The structure and copy must pass the same research-payoff test used on the Expre
 
 `/build` → `/review`
 
-Claude combines the approved business decisions, copy, and visual direction into a local website. In an Express session it creates a dependency-free one-page site, except for a local copy of GSAP that runs the Visual Direction's motion system; the approved structure still determines the actual sections and their order. Claude then reviews conversion clarity, evidence, visual fidelity, usability, accessibility, trust, and launch readiness.
+Claude combines the approved business decisions, copy, and visual direction into a local website. In an Express session it creates a dependency-free one-page site, except for local copies of GSAP and Lenis that run the Visual Direction's motion system; the approved structure still determines the actual sections and their order. Claude then reviews conversion clarity, evidence, visual fidelity, usability, accessibility, trust, and launch readiness.
 
 The review reports four separate readiness levels: research, commercial offer, conversion instrument, and website implementation. A polished page can pass the website checks while still failing research or commercial readiness. An unconnected primary action always blocks launch when the site promises to collect a lead, signup, booking, reservation, purchase, or response.
 
