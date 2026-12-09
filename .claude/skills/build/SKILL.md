@@ -36,18 +36,20 @@ Do not replace the approved structure with a generic landing-page sequence. Do n
 
 ## Visual Direction export
 
-`BRANDBOOK-OS-MAP.md` describes the mold every export comes from: `00. Brand copy and voice` (optional), blocks `01`–`08`, `09. Page Format & Structure`, `Still to define`, `Responsive — desktop and phone, non-negotiable`, and `Instructions for AI`. Use its option tables to tell a catalog option from an *Other* answer, a note, or an unanswered field. Never fill an unanswered field with the dashboard's *Suggest one* option; apply the block's system default when one exists, and otherwise derive conservatively from blocks 01–04.
+`BRANDBOOK-OS-MAP.md` describes the mold every export comes from: `00. Brand copy and voice` (optional), blocks `01`–`08`, `09. Page Format & Structure` with its `Motion system`, `Still to define`, `Responsive — desktop and phone, non-negotiable`, and `Instructions for AI`. Use its option tables to tell a catalog option from an *Other* answer, a note, or an unanswered field. Never fill an unanswered field with the dashboard's *Suggest one* option; apply the block's system default when one exists, and otherwise derive conservatively from blocks 01–04.
 
-There are no other blocks. `Distinctive Visual Codes`, `AI Visual Direction`, a `Section order` field, and `Visual Restrictions` numbered as block 09 belong to an earlier export format. Visual restrictions are block 08, and there are no image-generation prompts to hand off.
+There are no other blocks. `Distinctive Visual Codes`, `AI Visual Direction`, a `Section order` field, `Visual Restrictions` numbered as block 09, block 01 `Anti-keywords`, block 06 `Illustration` and `Materiality` options, and `…, chosen by the brand.` formats belong to earlier export formats. Visual restrictions are block 08, and there are no image-generation prompts to hand off.
 
 The map is written for the dashboard on its own. In this workshop the approved session files come first:
 
 - `08-website-copy.md` is the brand copy. Section `00`, when present, is earlier voice input; when it differs from `08` on public wording, `08` wins. Never stop or ask for copy because `00` is missing.
 - `07-website-structure.md` owns sections, order, the goal, and the primary action. Do not use `09` point 2 or the fallback order in `09` point 3.
-- Honor the `09` point 1 format. For `From your copy`, apply the map's word-count rule to `08`. When `Single screen, chosen by the brand` cannot hold the sections approved in `07`, build a scrolling landing whose first screen is a complete single-screen composition (hero and primary action within `100svh`), and record the adaptation. Never drop approved content to fit one screen.
+- Honor the `09` point 1 format by applying the map's word-count rule to `08`. When a single screen cannot hold the sections approved in `07`, build a scrolling landing whose first screen is a complete single-screen composition (hero and primary action within `100svh`), and record the adaptation. Never drop approved content to fit one screen.
 - Apply `09` point 4 navigation unless `07` defines navigation.
 - Block 05 `Section archetypes` is one recipe (`Editorial`, `Alternating`, `Grid`, or `Cinematic`) or an *Other* text. Its hero line defines the hero; its run is the vocabulary for the remaining sections, not their order. The `Alternation rules — non-negotiable` and the accordion pattern always apply.
 - The visual assembly plan below is the numbered structure that `09` asks for before building.
+- The `Motion system` in `09` is approved visual direction: implement it as described in **Motion** in `WEBSITE-QUALITY.md`.
+- Block 06 files live in `assets/brand/references/`, next to the export. Use them as they are; a listed file that is missing or marked `(not included)` gets a labelled placeholder and is recorded for `/review`.
 
 ### Find the export
 
@@ -55,7 +57,7 @@ Use `assets/brand/visual-direction.md`. If it is missing, use the participant's 
 
 - exactly one `visual-direction-*.md`, such as `visual-direction-en.md`, in `assets/brand/`, the active session folder, or the project root → read that file;
 - several → the most recently modified one whose block 02 `Brand name` matches the active project, otherwise the most recent;
-- only a ZIP containing an export → read the Markdown inside it (for example with `unzip -p`) without extracting into `assets/`.
+- only a ZIP containing an export → read the Markdown inside it (for example with `unzip -p`) without extracting into `assets/`; read its `references/` files from the ZIP the same way when block 06 lists them.
 
 Record which file was used in `09-build-notes.md`. If no export exists anywhere, stop as described above.
 
@@ -75,7 +77,7 @@ Then run a cross-source visual consistency check:
 - compare the block 05 recipe and the `09` format with the exact section IDs, order, jobs, proof, CTA path, and copy volume in `07-website-structure.md` and `08-website-copy.md`;
 - treat the block 05 recipe as a palette of section types; never force the Grid figures band, the Cinematic display quote, image rows, or a full-bleed image when the required content, proof, or asset does not exist;
 - never use the recipe's run or `09` point 3 as a source of architecture; use `07-website-structure.md` instead;
-- resolve direct internal conflicts, such as a block 01 keyword or another block answer contradicted by an anti-keyword or block 08, or explicit separators competing with explicit no-line rules, with the decision order above;
+- resolve direct internal conflicts, such as a block 01 keyword or another block answer contradicted by block 08, or explicit separators competing with explicit no-line rules, with the decision order above;
 - calculate the declared text/background combinations, including the computed `Interface surfaces` and `Buttons and calls to action` in block 03. If a pairing fails WCAG AA for its intended text size, constrain it to a valid use or switch to an accessible text role from the palette; if no palette tone passes, derive a darker or lighter step of the Neutral as a semantic text role, not a new brand color;
 - use the exported font families as described in `WEBSITE-QUALITY.md`; when the files cannot be obtained, use the exported stack.
 
@@ -104,7 +106,8 @@ Do not show the plan for approval or wait; continue straight to the build. Keep 
 
 - Record the short intentional design statement required by `WEBSITE-QUALITY.md`, then follow its Shape → Build → Audit → Polish and harden loop. Do not create a separate design document.
 - Create the website only inside the active session's `site-v1/`.
-- For an Express session, build a dependency-free static one-page site with semantic HTML, CSS, and minimal JavaScript. No framework, build step, external code CDN, or font CDN.
+- For an Express session, build a static one-page site with semantic HTML, CSS, and minimal JavaScript. No framework, build step, external code CDN, or font CDN. The one exception is GSAP with ScrollTrigger for the `Motion system`: download it once with `curl` into `site-v1/assets/vendor/gsap/` and load it locally, as described in **Motion** in `WEBSITE-QUALITY.md`; if the download fails, use the CSS and `IntersectionObserver` fallback and record it.
+- Implement the export's `Motion system` on top of the finished static design: brand-calibrated tokens, the applicable motion groups, `prefers-reduced-motion`, and full visibility without JavaScript.
 - For a Full session, implement the approved architecture with the simplest maintainable approach that supports its actual requirements.
 - Centralize reusable visual values in `site-v1/styles/tokens.css` and follow the token, visual translation, asset, responsive, accessibility, and verification rules in `WEBSITE-QUALITY.md`.
 - Use stable page and section IDs from `07-website-structure.md` to connect architecture, copy, visual applications, navigation, and review findings.
@@ -147,7 +150,8 @@ Include:
 - derived implementation decisions and their source;
 - `Copy findings for /review`;
 - missing content, proof, assets, licenses, and integrations;
-- image slots with purpose, aspect ratio, and the prohibited treatments from block 08 and the block 01 anti-keywords;
+- image slots with purpose, aspect ratio, and the prohibited treatments from block 08;
+- motion: the tokens, the groups applied or skipped and why, how GSAP was supplied (local copy or fallback), and the reduced-motion and no-JavaScript checks;
 - responsive, interaction, accessibility, contrast, and visual checks performed;
 - exact viewport sizes inspected, wireframe deviations, visible layout defects found, and fixes applied;
 - checks not performed and known limitations;

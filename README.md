@@ -118,11 +118,11 @@ Open the Visual Direction tool after `/brand-concept`. Its questions and guidanc
 
 The dashboard's **Page Architecture** block is an early visual composition proposal: choose one section recipe for the hero, rhythm, and alternation. Its recipe run is a visual pattern rather than the final information architecture. The next Claude stage will reconcile it with the research, complete offer, proof, objections, conversion path, and real copy volume.
 
-Download the completed ZIP. Your computer may unzip it automatically. From the ZIP, take the language-specific Markdown file, such as `visual-direction-en.md` or `visual-direction-es.md`, move it into `assets/brand/`, and rename it exactly:
+Download the result. If you uploaded files in block 06 (illustrations, icons, textures), you get a ZIP with the Markdown file and a `references/` folder; otherwise you get the Markdown file on its own. Your computer may unzip the ZIP automatically. Take the language-specific Markdown file, such as `visual-direction-en.md` or `visual-direction-es.md`, move it into `assets/brand/`, and rename it exactly:
 
 `visual-direction.md`
 
-The final path must be `assets/brand/visual-direction.md`. Keep the Markdown file, not the ZIP, at that path. Add any approved logo files, licensed fonts or web-font sources, images, illustrations, and icons required by the visual direction.
+The final path must be `assets/brand/visual-direction.md`. Keep the Markdown file, not the ZIP, at that path. If the ZIP has a `references/` folder, move the whole folder next to it, unchanged, so it ends at `assets/brand/references/`; the Markdown points to those files by name. Add any approved logo files, licensed fonts or web-font sources, images, illustrations, and icons required by the visual direction.
 
 ### 6. Structure and copy
 
@@ -182,7 +182,7 @@ The structure and copy must pass the same research-payoff test used on the Expre
 
 `/build` → `/review`
 
-Claude combines the approved business decisions, copy, and visual direction into a local website. In an Express session it creates a dependency-free one-page site; the approved structure still determines the actual sections and their order. Claude then reviews conversion clarity, evidence, visual fidelity, usability, accessibility, trust, and launch readiness.
+Claude combines the approved business decisions, copy, and visual direction into a local website. In an Express session it creates a dependency-free one-page site, except for a local copy of GSAP that runs the Visual Direction's motion system; the approved structure still determines the actual sections and their order. Claude then reviews conversion clarity, evidence, visual fidelity, usability, accessibility, trust, and launch readiness.
 
 The review reports four separate readiness levels: research, commercial offer, conversion instrument, and website implementation. A polished page can pass the website checks while still failing research or commercial readiness. An unconnected primary action always blocks launch when the site promises to collect a lead, signup, booking, reservation, purchase, or response.
 

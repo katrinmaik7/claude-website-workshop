@@ -18,7 +18,7 @@ A later approved stage may resolve a specifically named open item from an earlie
 
 ## Pre-build gap scan
 
-Read every section of the Visual Direction export as described in `BRANDBOOK-OS-MAP.md`: `00` when present, blocks `01`–`08`, `09. Page Format & Structure`, `Still to define`, `Responsive — desktop and phone, non-negotiable`, and `Instructions for AI`. Blocks 01, 06, and 08 disappear from the export when unanswered and are then named only in `Still to define`; blocks 02, 03, 04, 05, and 07 always appear, and their system defaults apply in full when unanswered. Resolve only gaps that materially change the website implementation.
+Read every section of the Visual Direction export as described in `BRANDBOOK-OS-MAP.md`: `00` when present, blocks `01`–`08`, `09. Page Format & Structure`, `Still to define`, `Responsive — desktop and phone, non-negotiable`, and `Instructions for AI`. Block 01 disappears from the export when unanswered and is then named only in `Still to define`; blocks 02–08 always appear. Blocks 02, 03, 04, 05, and 07 apply their system defaults in full when unanswered; block 06 then says `None supplied`; block 08 always carries `Protect the design already chosen — non-negotiable`, and an unanswered `What to avoid` is named in `Still to define`. The `Motion system` always appears inside `09`. Resolve only gaps that materially change the website implementation.
 
 Check these concrete failure modes before proposing a layout:
 
@@ -26,8 +26,9 @@ Check these concrete failure modes before proposing a layout:
 - figures, quotes, images, or other inputs of a recipe section type missing from the approved structure, copy, proof, or assets;
 - placeholder or instructional text exported as a project answer;
 - a block 05 recipe run or a `09` format, goal, or order of parts that conflicts with `07-website-structure.md` or `08-website-copy.md`;
-- `Single screen, chosen by the brand` when `07` approves more content than one screen can hold;
-- the same quality appearing in both positive and negative direction, including conflicts between block 01 keywords, other block answers, block 01 anti-keywords, and block 08;
+- a single-screen format, from the `09` point 1 word-count rule, when `07` approves more content than one screen can hold;
+- a file listed in block 06 that is missing from `assets/brand/references/`, or listed as `(not included)`;
+- the same quality appearing in both positive and negative direction, including conflicts between block 01 keywords, other block answers, and block 08;
 - block 08 missing, or omitting a material visual boundary already approved in `06-brand-concept.md`;
 - lighting or photographic instructions when no positive photography direction has been approved;
 - named fonts that are unavailable, unlicensed, missing required weights, or incompatible with the approved language;
@@ -58,7 +59,7 @@ Allocate visual emphasis according to decision value. A researched comparison, o
 
 ## Implementation profile
 
-For the Express path, build a dependency-free static one-page site with semantic HTML, CSS, and minimal JavaScript. It must work locally without a build step or external code and font CDNs.
+For the Express path, build a static one-page site with semantic HTML, CSS, and minimal JavaScript. It must work locally without a build step or external code and font CDNs. The only permitted third-party code is GSAP and its ScrollTrigger plugin, copied into `site-v1/assets/vendor/gsap/` and loaded from there to implement the export's `Motion system` (see **Motion**).
 
 For the Full path, follow the approved page architecture. Prefer the same static approach unless the approved requirements genuinely need another implementation. Do not reduce a required multi-page journey or integration merely to fit a preferred stack.
 
@@ -76,6 +77,7 @@ site-v1/
 ├── scripts/
 │   └── main.js
 └── assets/
+    └── vendor/gsap/    gsap.min.js, ScrollTrigger.min.js
 ```
 
 Create `archetypes.css` for the reusable section types of the block 05 recipe and the accordion pattern; keep section-specific exceptions in `sections.css`. Create only files the website actually uses. Keep strategy and Visual Direction inputs in their existing locations; do not duplicate or edit them inside `site-v1/`.
@@ -85,15 +87,17 @@ Create `archetypes.css` for the reusable section types of the block 05 recipe an
 The Visual Direction export comes from the Brandbook OS dashboard. `BRANDBOOK-OS-MAP.md` lists every question, option, and exact exported sentence; use it to tell a catalog option from an *Other* answer, a note, or an unanswered field. The export uses these sections:
 
 0. **Brand copy and voice** (optional) — brand text pasted into the dashboard. In this workshop `08-website-copy.md` owns the exact public wording; use `00` only as voice evidence, and never stop because it is missing.
-1. **Visual Foundation** — translate territory, tension, keywords, and anti-keywords into the overall visual character and final review criteria. The first quality of the tension usually lives in material (texture, image, stroke) and the second in structure (grid, type, margins).
+1. **Visual Foundation** — translate territory, tension, and keywords into the overall visual character and final review criteria. There is no anti-keyword field; what the page must never be comes from block 08 and `06-brand-concept.md`. The first quality of the tension usually lives in material (texture, image, stroke) and the second in structure (grid, type, margins).
 2. **Name & Typography** — implement the brand name exactly as written, the primary and secondary families with their exported stacks and weights, the case, weight, and hierarchy settings, and the system-default type scale. The catalog families (Libre Caslon Text, Inter, Nunito, JetBrains Mono) use the SIL Open Font License: bundle the required weights in `site-v1/assets/fonts/` rather than loading them from Google Fonts or another CDN; if the files cannot be obtained, use the exported stack and record it. A family typed through *Other* is not a licensed font asset until it is supplied.
 3. **Color System** — use the five exported tones, function and proportion, color rules, and the computed `Interface surfaces` and `Buttons and calls to action` blocks as tokens. Verify every stated contrast ratio from the actual exported values. Proportions refer to visible surface, not element count. A dark Neutral, as in the `Night` palette, means a dark page background.
 4. **Composition** — translate grid, alignment, symmetry, density, and white space, plus the defaults for columns, measure, margins, rhythm, spacing, breakpoints, layers, dividers, and image/text splits, into responsive layout rules.
 5. **Page Architecture** — one section recipe (`Editorial`, `Alternating`, `Grid`, `Cinematic`, or an *Other* text), the `Alternation rules — non-negotiable`, the accordion pattern, and defaults for header, hero, hero on mobile, calls to action, and section heads. `/express-copy` or `/structure` reconciles the recipe with the business argument and assigns compatible section types to stable section IDs. The later `07-website-structure.md` controls which sections exist, their order, their message jobs, proof placement, and the CTA path.
-6. **Illustration & Materiality** — implement the illustration style, line quality, and level of detail, and the paper and texture finish. `None` means no illustrative SVG. On the web, `Matte` means flat surfaces without shine, `Gloss` smooth surfaces with a subtle reflection, and `Textured` subtle CSS or SVG grain, never stock paper images. Do not infer a positive photography style from this block.
+6. **Illustration & Materiality** — the participant's own illustration, icon, pattern, and texture files, listed as `File references/NN-name` with an optional note and stored in `assets/brand/references/`. Copy the ones the site uses into `site-v1/assets/` and use them as they are; never redraw them or replace them with stock or generated imagery. `None supplied` means no illustrative SVG or texture: composition, type, and color carry the page. Derive grain and surfaces conservatively from blocks 01, 03, and 07. Do not infer a positive photography style from this block.
 7. **Graphic Language** — implement only the approved shapes, patterns, icons, and separators plus the frame, border, device, and motif defaults. `Shapes` sets the border radius for the whole page, buttons included.
-8. **Visual Restrictions** — treat every `What to avoid` row and every block 01 anti-keyword as a review check.
-9. **Page Format & Structure** — honor the format in point 1; `From your copy` applies the map's word-count rule to `08`. Points 2 and 3 are fallbacks for a page with no structure stage; here `07` owns the goal, primary action, and order. Apply point 4 navigation unless `07` defines navigation.
+8. **Visual Restrictions** — treat every `What to avoid` row and every rule in `Protect the design already chosen — non-negotiable` as a review check.
+9. **Page Format & Structure** — point 1 always decides the format from the copy: apply the map's word-count rule to `08`. An older export with `…, chosen by the brand.` keeps that choice. Points 2 and 3 are fallbacks for a page with no structure stage; here `07` owns the goal, primary action, and order. Apply point 4 navigation unless `07` defines navigation.
+
+`09` also contains the `Motion system`; implement it as described in **Motion** below.
 
 Every export also ends with `Responsive — desktop and phone, non-negotiable` and `Instructions for AI`. Obey both as fixed rules, except that `/build` never asks the participant: where `Instructions for AI` would ask, apply the build's decision order.
 
@@ -172,7 +176,19 @@ CSS custom properties cannot be used directly in standard media-query conditions
 - Do not use stock images, external placeholder services, or unapproved remote assets.
 - Give informative images useful alternative text. Give decorative images empty alternative text.
 - Provide intrinsic `width` and `height` for raster images and lazy-load below-the-fold images.
-- Record each missing image slot, intended purpose, aspect ratio, and the prohibited treatments from block 08 and the block 01 anti-keywords in `09-build-notes.md`.
+- Record each missing image slot, intended purpose, aspect ratio, and the prohibited treatments from block 08 in `09-build-notes.md`.
+
+## Motion
+
+The export's `Motion system` (inside `09`) is part of the approved visual direction, not an optional extra. Implement it on top of the finished static design:
+
+- **Library.** Use GSAP 3 with ScrollTrigger, copied locally. In `/build`, download once with `curl` from `https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js` and `https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js` into `site-v1/assets/vendor/gsap/`, and load them with local `<script defer>` tags before `scripts/main.js`. Never load them from a CDN at runtime. If the download fails, implement the same reveals with CSS transitions and `IntersectionObserver`, and record the fallback in `09-build-notes.md`.
+- **Brand calibration.** Translate every `How this brand translates into motion` line: territory → character, keywords → feel, tension → rhythm, density and white space → tempo, shapes → easing, `Color in motion` → curtain, mask, and detail colors from the palette tokens, `Limits` → what motion must never evoke. Choose durations, distances, and easings inside the exported scale and centralize them as tokens (CSS custom properties plus one `MOTION` object in `main.js`).
+- **Language.** Apply the eight groups that the page actually has: page load, typography (line-by-line headline reveals in an overflow-hidden wrapper), scroll reveals with stagger and hierarchy, image clip-path reveals from scale 1.05 to 1, hover and micro-interactions, navigation, and subtle desktop-only parallax. A one-page Express site has no page transitions; skip that group and record it.
+- **Safety.** Animate only `transform`, `opacity`, and `clip-path`. Every element's final state is the static design. Content and actions are fully visible and usable without JavaScript, when GSAP fails to load, and under `prefers-reduced-motion: reduce` (no motion, final state at once). Clean up ScrollTriggers and listeners, and never delay the primary action.
+- **Reference.** `madeinevolve.com/services` is a reference for the motion language only; never copy its design or content.
+
+Record in `09-build-notes.md` the motion tokens, which groups were applied or skipped and why, and the reduced-motion and no-JavaScript checks.
 
 ## Responsive behavior, access, and trust
 
@@ -242,16 +258,17 @@ Treat systematic misalignment, inconsistent containers, visibly broken spacing, 
 
 Before finishing `/build`:
 
-1. Recheck block 08, **Visual Restrictions**, and the block 01 anti-keywords against the rendered site.
-2. Check that the recognisable visual quality named in the design statement is visible without obscuring the message or action.
-3. Check that color dominance and accent use follow the documented proportions. Treat proportions as directional unless the export explicitly requires exact measurement.
-4. Check that reusable brand colors, fonts, and size rules come from `tokens.css`.
-5. Check every explicit block 05 alternation, focal-point, centering, archetype, surface, and approximate color-allocation rule against both the section attributes and the full rendered page; record each as `Pass`, `Adapted with reason`, or `Blocked`. Use a lightweight DOM check when local browser tooling is available; otherwise record the manual evidence. Do not add a permanent validation script solely to satisfy this step.
-6. Compare the 390 px and 1440 px rendered pages with the planned wireframes and explain every material deviation. For grid-driven layouts, inspect the review overlay as well as the normal page.
-7. Exercise the primary action and any local form states.
+1. Recheck block 08, **Visual Restrictions**, including `Protect the design already chosen`, against the rendered site.
+2. Check the motion against the export's `Motion system`: scroll and load reveals, image masks, hover states, and timings follow its brand lines and scale; with `prefers-reduced-motion: reduce` and with JavaScript disabled every element is visible in its final state.
+3. Check that the recognisable visual quality named in the design statement is visible without obscuring the message or action.
+4. Check that color dominance and accent use follow the documented proportions. Treat proportions as directional unless the export explicitly requires exact measurement.
+5. Check that reusable brand colors, fonts, and size rules come from `tokens.css`.
+6. Check every explicit block 05 alternation, focal-point, centering, archetype, surface, and approximate color-allocation rule against both the section attributes and the full rendered page; record each as `Pass`, `Adapted with reason`, or `Blocked`. Use a lightweight DOM check when local browser tooling is available; otherwise record the manual evidence. Do not add a permanent validation script solely to satisfy this step.
+7. Compare the 390 px and 1440 px rendered pages with the planned wireframes and explain every material deviation. For grid-driven layouts, inspect the review overlay as well as the normal page.
+8. Exercise the primary action and any local form states.
    Verify through the actual destination, stored record, or network response that the conversion was received. A visual success message alone is not evidence.
-8. Inspect the complete rendered page at mobile, tablet, desktop, and any material breakpoint using the visual-layout-integrity checklist. Fix clear local defects before completing `/build`.
-9. Record the planned wireframes, visual architecture map, rule-status checks, viewport sizes, rendered areas inspected, deviations, defects fixed, unresolved visual issues, derived implementation choices, missing assets, and known limitations in `09-build-notes.md`.
+9. Inspect the complete rendered page at mobile, tablet, desktop, and any material breakpoint using the visual-layout-integrity checklist. Fix clear local defects before completing `/build`.
+10. Record the planned wireframes, visual architecture map, rule-status checks, viewport sizes, rendered areas inspected, deviations, defects fixed, unresolved visual issues, derived implementation choices, missing assets, and known limitations in `09-build-notes.md`.
 
 ## Review outcome
 

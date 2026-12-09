@@ -9,9 +9,10 @@ respuestas son posibles, con qué texto exacto aparece cada una en el `.md` y c�
 se convierte todo eso en una página. Con esto el skill puede leer cualquier
 documento, saber qué eligió la persona (y qué no) y no inventar lo que falta.
 
-> Corresponde al build `20 Oct 2026 · 19:02` del dashboard (8 bloques). Si cambia
-> una pregunta, una opción o su texto en `index.html`, hay que actualizar este
-> archivo; las tablas de opciones de abajo se sacaron directamente del código.
+> Corresponde al dashboard publicado en `infolagutierrez-hub.github.io/WebDesign-OS`
+> (commit `4ebebf9`, 8 dic 2026, 8 bloques). Si cambia una pregunta, una opción o
+> su texto en `index.html`, hay que actualizar este archivo; las tablas de opciones
+> de abajo se sacaron directamente del código.
 
 ---
 
@@ -21,14 +22,21 @@ documento, saber qué eligió la persona (y qué no) y no inventar lo que falta.
 [00] Copy de la marca (opcional, archivos .md/.txt)
         │   qué dice la página y qué secciones tiene
         ▼
-[01–08] Ocho bloques de preguntas
+[01–08] Ocho bloques de preguntas (06 = subir archivos propios)
         │   cómo se ve y se comporta la página
         ▼
-[Resultado] Selector de formato: From your copy · Scrolling landing · Single screen
-        │
+[Resultado] Descarga: visual-direction-en.md
+        │   o, si se subieron archivos en 06, un .zip con el .md + references/
         ▼
-visual-direction-en.md  ──►  skill  ──►  página construida
+visual-direction-en.md (+ references/)  ──►  skill  ──►  página construida
 ```
+
+**Qué descarga la persona.** Sin archivos en el bloque 06, un `.md` suelto
+(`visual-direction-en.md`). Con archivos, un `visual-direction-en.zip` que contiene
+el `.md` y una carpeta `references/` con esos archivos
+(`references/01-<nombre>`, `references/02-<nombre>`…). El `.md` cita las rutas
+relativas `references/…`: la carpeta debe quedar **junto al `.md`**. Ya no hay
+selector de formato en la pantalla de resultado.
 
 Tres capas de información, en este orden de autoridad:
 
@@ -51,10 +59,10 @@ dirección nueva.
 | 03 | `03. Color System` | Colour | Paleta, proporción, tokens, botones |
 | 04 | `04. Composition` | Page structure | Grid, alineación, densidad, aire |
 | 05 | `05. Page Architecture` | Page architecture | Receta de secciones, header, hero, CTAs |
-| 06 | `06. Illustration & Materiality` | Illustration & materials | Ilustración y textura de superficies |
+| 06 | `06. Illustration & Materiality` | Illustration & materials | Archivos propios de ilustración y textura (`references/`) |
 | 07 | `07. Graphic Language` | Graphic elements | Formas, patrones, iconos, separadores |
-| 08 | `08. Visual Restrictions` | What to avoid | Lo que la página nunca puede tener |
-| 09 | `09. Page Format & Structure` | (selector en Resultado) | Landing con scroll o pantalla única; orden de partes |
+| 08 | `08. Visual Restrictions` | What to avoid | Lo que la página nunca puede tener + protección del diseño |
+| 09 | `09. Page Format & Structure` | (no se pregunta) | Landing con scroll o pantalla única; orden de partes; **Motion system** |
 | — | `Responsive — desktop and phone, non-negotiable` | — | Contrato móvil, siempre igual |
 | — | `Instructions for AI` | — | Reglas de comportamiento, siempre igual |
 
@@ -91,6 +99,9 @@ _No answers yet. Complete the blocks to build your Brandbook OS._  ← solo si n
 
 ---
 ## 09. Page Format & Structure       ← siempre
+<formato, objetivo, orden, navegación, instrucción de salida>
+**Motion system**                    ← siempre, dentro de 09 (sin `---` delante)
+<movimiento calibrado con la marca + lenguaje común + requisitos técnicos>
 ---
 ## Still to define                   ← solo si respondió algo y quedan campos vacíos
 ---
@@ -108,8 +119,15 @@ defaults propios**. Por eso:
 - **02, 03, 04, 05 y 07** aparecen siempre (tienen defaults o reglas). Si la
   persona no respondió nada en ellas, el cuerpo es:
   `_This block was left unanswered. Everything below is the system default and applies in full; do not invent an alternative._`
-- **01, 06 y 08** no tienen defaults: si no se respondieron, **desaparecen del
-  documento** y solo quedan nombradas en `Still to define`.
+- **06** aparece siempre: si no se subieron archivos, su campo dice
+  `**Illustration & texture files:** None supplied. Do not invent illustrations or textures: let composition, type and colour carry the page.`
+  Nunca aparece en `Still to define`.
+- **08** aparece siempre, porque lleva el bloque fijo
+  `**Protect the design already chosen — non-negotiable**`. Si no se respondió
+  *What to avoid*, el cuerpo es el texto de bloque sin responder y el campo queda
+  nombrado en `Still to define`.
+- **01** no tiene defaults: si no se respondió, **desaparece del documento** y
+  solo queda nombrada en `Still to define`.
 
 ### `Still to define`
 
@@ -129,9 +147,10 @@ Cada campo aparece como `**<Etiqueta>:** …` con una de estas formas:
 |---|---|
 | `**Label:** una frase` | Visual territory, Brand name, Primary typeface, Secondary typeface, Section archetypes |
 | `**Visual tension:** a + b` | Visual tension |
-| `**Label:** a, b and c.` | Keywords, Anti-keywords |
-| `**Label:**` + filas `- **Fila:** frase` | Typographic settings, Function & proportion, Color rules, Composition, Illustration, Materiality, Graphic language, What to avoid |
+| `**Label:** a, b and c.` | Keywords |
+| `**Label:**` + filas `- **Fila:** frase` | Typographic settings, Function & proportion, Color rules, Composition, Graphic language, What to avoid |
 | Bloque de paleta (ver 03) | Color palette |
+| Lista numerada de archivos (ver 06) | Illustration & texture files |
 
 Para saber **qué opción eligió** la persona, compara el texto con las tablas de la
 sección 4. Hay cuatro casos:
@@ -200,10 +219,12 @@ Para el skill: la primera cualidad suele vivir en la materia (textura, imagen,
 trazo) y la segunda en la estructura (grid, tipografía, márgenes).
 
 **Keywords** — *Which three words describe it?* · exactamente 3 · def `warm, handmade, airy`
-**Anti-keywords** — *And which three never?* · exactamente 3 · def `cool, technical, dense`
 
-Ambos usan el mismo vocabulario de 16 palabras, en 8 pares opuestos. Lo que se
-elige como keyword no se puede elegir como anti-keyword.
+Ya **no existe** la pregunta de *Anti-keywords*: el `.md` no la trae. Lo que la
+página no puede ser sale de 08 (*What to avoid* y la protección del diseño) y de
+los límites de `06-brand-concept.md`. Las keywords salen de un vocabulario de 16
+palabras, en 8 pares opuestos; el opuesto de cada keyword elegida sirve como
+orientación de lo que hay que evitar, nunca como prohibición explícita.
 
 | par | significado (pista del dashboard) |
 |---|---|
@@ -398,34 +419,36 @@ Section heads.
 
 ### 06. Illustration & Materiality — *Illustration & materials*
 
-Sin defaults. Derivables: `Shape language · Illustration colour treatment · Grain · Surfaces · Physical references`.
+Sin defaults y sin opciones de catálogo. Derivables (siempre en el `.md`):
+`Shape language · Illustration colour treatment · Grain · Surfaces · Physical references`.
 
-**Illustration** — *Is there illustration?* · una opción que llena 3 filas · def `line`
+**Illustration & texture files** — *Your illustrations & textures* · subida de
+archivos, opcional. La persona arrastra sus archivos reales (ilustraciones, iconos,
+patrones, escaneos de papel o texturas) y puede añadir una nota a cada uno. Ya no
+hay preguntas de *Illustration* ni de *Materiality* (`none`, `line`, `matte`,
+`textured`… no existen).
 
-Filas: Style · Line quality · Level of detail.
+Con archivos:
 
-| id | en el dashboard | Style | Line quality | Level of detail |
-|---|---|---|---|---|
-| none | None | No illustration: the system relies on composition and material. | — | — |
-| line | Line | Line drawing, reserved for what an image would not explain. | A single stroke weight, slightly irregular. | Suggestive; no shading or volume. |
-| flat | Flat | Flat illustration built from colour shapes, with no outline. | No line: the shape defines the drawing. | Simple shapes; little internal detail. |
-| hand | Hand-drawn | Hand-drawn illustration, with a loose and visible stroke. | An irregular stroke with varying pressure. | Medium detail; imperfection is welcome. |
+```
+**Illustration & texture files:**
+1. File `references/01-<nombre>` — <nota opcional>
+2. File `references/02-<nombre>`
+3. File <nombre> (not included)          ← el archivo ya no estaba en memoria al descargar
 
-Con `none` las filas 2 y 3 llevan `—`: el skill no dibuja SVGs ilustrativos.
+_These are the brand's own files, in the `references/` folder next to this document. Use them as they are in the design (illustrations, icons, backgrounds, textures); do not redraw them or invent new illustrations in another style._
+```
 
-**Materiality** — *Do surfaces look flat or textured?* · una opción que llena 2 filas · def `matte`
+Si un archivo solo conserva su miniatura, la ruta termina en `-preview.jpg`.
 
-Filas: Paper · Texture.
+Sin archivos:
+`**Illustration & texture files:** None supplied. Do not invent illustrations or textures: let composition, type and colour carry the page.`
 
-| id | en el dashboard | Paper | Texture |
-|---|---|---|---|
-| matte | Matte | Uncoated paper, warm in tone. | A matte finish throughout; no varnish or lamination. |
-| gloss | Gloss | Glossy coated paper. | A finish with controlled shine and reflection. |
-| textured | Textured | Paper with visible grain and body. | Texture you can feel; relief and material. |
-
-Para el skill (web): `matte` = superficies planas sin brillo; `gloss` = superficies
-lisas con algún reflejo sutil; `textured` = grano o ruido sutil en fondos
-(SVG/CSS), nunca imágenes de stock de papel.
+Para el skill (web): usar los archivos tal cual, desde la carpeta `references/`
+que acompaña al `.md`; nunca redibujarlos ni sustituirlos por imágenes de stock o
+generadas. Sin archivos: no dibujar SVGs ilustrativos ni texturas; la página se
+resuelve con composición, tipografía y color. Los derivables (grano, superficies)
+se deducen de 01, 03 y 07 de forma conservadora. Este bloque no define fotografía.
 
 ---
 
@@ -457,7 +480,8 @@ lisas con algún reflejo sutil; `textured` = grano o ruido sutil en fondos
 
 ### 08. Visual Restrictions — *What to avoid*
 
-Sin defaults. Si no se respondió, desaparece del documento.
+Sin defaults. Aparece siempre: si no se respondió, el cuerpo es el texto de bloque
+sin responder y el campo queda en `Still to define`.
 
 **What to avoid** — *What do you never want to see?* · 5 filas, mínimo 4. Cada fila
 es una prohibición: el skill comprueba la página final contra todas.
@@ -479,18 +503,29 @@ es una prohibición: el skill comprueba la página final contra todas.
 | Generic / stock aesthetics to avoid | stock *(def)* | Anything from a stock library | Anything recognisable as a stock library image. |
 | Generic / stock aesthetics to avoid | ai-look | Generic AI look | The default AI look: plastic sheen, odd symmetry and meaningless detail. |
 
+**Protect the design already chosen — non-negotiable (siempre):** cierra el
+bloque 08 con 10 reglas fijas: no cambiar tipografías, paleta, proporciones, grid,
+arquetipos ni elementos gráficos por alternativas propias; solo los HEX exactos y
+las superficies y botones calculados; solo las dos familias y la escala; grid y
+escala de espaciado sin px arbitrarios; copy de marca literal y sin relleno;
+cambiar solo lo pedido; el movimiento va encima del diseño (solo transform,
+opacity y clip-path, estado final idéntico al diseño estático); los archivos de
+`references/` tal cual; referencias externas como Awwwards solo marcan el nivel;
+si algo contradice el documento, decirlo antes de hacerlo.
+
 ---
 
-### 09. Page Format & Structure — selector en la pantalla de Resultado
+### 09. Page Format & Structure — no se pregunta
 
-No es una pregunta de la roadmap: es un selector de tres opciones encima del
-documento. Cambia el párrafo de introducción y el punto 1 de la sección 09.
+Ya no hay selector de formato en el dashboard. El punto 1 sale siempre igual:
+`**1. Format — scrolling landing or single screen.**`, y el formato se decide
+leyendo el copy: más de un punto o >150 palabras → landing con scroll; un solo
+mensaje de ≤60 palabras → pantalla única. En duda, scroll. Las variantes
+`…, chosen by the brand.` ya no se generan; si aparecen, el `.md` es de un export
+anterior.
 
-| Opción en el dashboard | Cómo se reconoce en el `.md` | Qué hace el skill |
-|---|---|---|
-| From your copy *(por defecto)* | El punto 1 empieza `**1. Format — scrolling landing or single screen.**` | Decide el formato leyendo el copy: más de un punto o >150 palabras → landing con scroll; un solo mensaje de ≤60 palabras → pantalla única. En duda, scroll. |
-| Scrolling landing | `**1. Format — scrolling landing, chosen by the brand.**` | Landing con scroll aunque el copy sea corto (menos secciones, no otro formato). |
-| Single screen | `**1. Format — single screen, chosen by the brand.**` | Todo en 100svh desde 768px, solo el hero de 05, sin menú. |
+Si no hay copy en 00, la introducción de 09 es
+`_No brand copy was attached to this document. Ask for it before building…_`.
 
 Los puntos 2–4 son siempre iguales: **2. Goal** (una sola acción primaria, sacada
 del copy), **3. Order of parts** (una sección por bloque de copy; si el copy no da
@@ -501,6 +536,45 @@ nunca inventar testimonios, cifras, clientes ni precios) y **4. Navigation**
 Cierra con la instrucción de salida: **abrir la respuesta con la estructura como
 lista numerada** (formato, objetivo y acción primaria, y por cada sección: nombre,
 arquetipo, fondo y primeras palabras del copy) y luego construir la página.
+
+#### Motion system (dentro de 09, siempre)
+
+Justo después de la instrucción de salida, sin separador `---`, viene
+`**Motion system**`: el lenguaje de movimiento de toda página construida con el
+documento. Partes, en este orden:
+
+1. **Intro** (fija): *elegant, minimal, editorial, cinematic and fluid*.
+2. **Referencia** (fija): `_Reference for the motion language, not for design or content: madeinevolve.com/services_`
+   — solo para el lenguaje de movimiento, nunca para diseño ni contenido.
+3. **`How this brand translates into motion`** — una línea por cada respuesta
+   que exista (las que faltan no salen):
+
+   | Línea en el `.md` | Sale de | Qué fija |
+   |---|---|---|
+   | `**Visual world → character of the motion:**` | 01 Visual territory | Carácter general |
+   | `**Keywords → feel:**` | 01 Keywords | Cada animación debe poder describirse con ellas |
+   | `**Tension → rhythm:**` | 01 Visual tension | Equilibrio entre los dos polos |
+   | `**Density and white space → tempo:**` | 04 filas Density y White space | Más calma y aire = entradas más lentas y pausas más largas |
+   | `**Shapes → easing:**` | 07 fila Shapes | Redondas = ease-out suave; rectas = curvas nítidas; orgánicas = timing fluido |
+   | `**Color in motion:**` | 03 Primary, Neutral, Accent 01 | Cortinas y máscaras en Primary; fondo revelado en Neutral; Accent 01 solo en detalles |
+   | `**Limits:**` | 08 filas Styles y Generic/stock | Lo que el movimiento nunca puede evocar |
+
+   Sin ninguna respuesta: `There are no answers yet to calibrate motion: use a medium intensity…`.
+4. **Escala** (fija): entradas 0.6–1.2 s, hover 0.3–0.5 s, transiciones de página
+   400–700 ms, desplazamientos de 12–40 px. Marca calmada → extremo lento y corto;
+   marca intensa y densa → extremo rápido, con más contraste.
+5. **`Motion language`** (fijo), 8 grupos: Page load · Typography · Scroll ·
+   Images · Hover and micro-interactions · Page transitions · Navigation · Parallax.
+6. **`Technical requirements`** (fijo): reutilizar el sistema de animación
+   existente o GSAP + ScrollTrigger; durations y easings centralizados;
+   `prefers-reduced-motion`; animar solo transform, opacity y clip-path; limpiar
+   ScrollTriggers y listeners; accesibilidad y SEO intactos.
+7. **Objetivo** (fijo, en negrita): web de agencia digital internacional de primer
+   nivel.
+
+Para el skill: el movimiento es parte de la dirección visual aprobada, no un
+extra opcional. El contenido y las acciones funcionan sin JavaScript y el estado
+final de cada elemento es el diseño estático.
 
 ---
 
@@ -528,7 +602,7 @@ Cómo encaja cada bloque al construir:
 | Decisión de la página | Sale de |
 |---|---|
 | Qué secciones hay, en qué orden, con qué texto | 00 (copy) + 09 punto 3 |
-| Landing con scroll o pantalla única | Selector de 09, o el copy si es *From your copy* |
+| Landing con scroll o pantalla única | 09 punto 1 (regla de palabras sobre el copy) |
 | Acción primaria (texto del botón) | 00 + 09 punto 2 |
 | Secuencia de secciones y forma del hero | 05 Section archetypes + Alternation rules |
 | Header, CTAs, cabeceras de sección | 05 defaults |
@@ -537,9 +611,10 @@ Cómo encaja cada bloque al construir:
 | Variables CSS de color, fondos y botones | 03 paleta + bloques calculados |
 | Qué color domina cada sección | 03 Function & proportion + Color rules |
 | `border-radius`, iconos, separadores, patrones | 07 |
-| Textura de fondos, ilustraciones SVG | 06 |
+| Ilustraciones, iconos y texturas propias | 06 (archivos de `references/`) |
 | Tono general cuando algo queda abierto | 01 (territory, tension, keywords) |
-| Revisión final: qué no puede aparecer | 08 + Anti-keywords de 01 |
+| Animaciones: carácter, tempo, easing, color | 09 Motion system |
+| Revisión final: qué no puede aparecer | 08 (What to avoid + Protect the design) |
 | Comportamiento en móvil | Responsive (fijo) |
 
 **Orden de trabajo recomendado para el skill**
@@ -551,7 +626,9 @@ Cómo encaja cada bloque al construir:
 4. Escribir la estructura como lista numerada (lo exige 09).
 5. Montar tokens: color (03), tipografía (02), espaciado y grid (04), radius (07).
 6. Construir mobile-first siguiendo Responsive.
-7. Revisar contra 08, Anti-keywords y el checklist de Responsive antes de entregar.
+7. Añadir el movimiento del Motion system de 09 encima del diseño terminado.
+8. Revisar contra 08 (What to avoid y Protect the design) y el checklist de
+   Responsive antes de entregar.
 
 ---
 
