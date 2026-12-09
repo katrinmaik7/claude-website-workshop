@@ -42,7 +42,7 @@ There are no other blocks. `Distinctive Visual Codes`, `AI Visual Direction`, a 
 
 The map is written for the dashboard on its own. In this workshop the approved session files come first:
 
-- `08-website-copy.md` is the brand copy. Section `00`, when present, is earlier voice input; when it differs from `08` on public wording, `08` wins. Never stop or ask for copy because `00` is missing.
+- `08-website-copy.md` is the brand copy. Section `00`, when present, is earlier voice input; when it differs from `08` on public wording, `08` wins. Never stop or ask for copy because `00` is missing or because `09` says `No brand copy was attached to this document. Ask for it before building`.
 - `07-website-structure.md` owns sections, order, the goal, and the primary action. Do not use `09` point 2 or the fallback order in `09` point 3.
 - Honor the `09` point 1 format by applying the map's word-count rule to `08`. When a single screen cannot hold the sections approved in `07`, build a scrolling landing whose first screen is a complete single-screen composition (hero and primary action within `100svh`), and record the adaptation. Never drop approved content to fit one screen.
 - Apply `09` point 4 navigation unless `07` defines navigation.

@@ -120,7 +120,7 @@ Approval records the participant's decision to use an output in this website ver
 
 An output file without this metadata, with blank required sections, or with unresolved unapproved recommendations is incomplete even if its filename is correct.
 
-Visual Direction is complete only when the export follows the current Brandbook OS format in `BRANDBOOK-OS-MAP.md` (blocks 01–08 plus `09. Page Format & Structure`), website-relevant `Still to define` or `Pendiente de definir` items are resolved by an explicit answer, a named system default, or a justified `Not applicable`, and the export matches the active project's brand concept and upstream business context. `/express-copy` or `/structure` performs this check before marking the visual step approved.
+Visual Direction is complete only when the export follows the current Brandbook OS format in `BRANDBOOK-OS-MAP.md` (blocks 01–08 plus `09. Page Format & Structure` with its `Motion system`; the `09` notice that no brand copy was attached never makes it incomplete), website-relevant `Still to define` or `Pendiente de definir` items are resolved by an explicit answer, a named system default, or a justified `Not applicable`, and the export matches the active project's brand concept and upstream business context. `/express-copy` or `/structure` performs this check before marking the visual step approved.
 
 When `/express-copy` or `/structure` validates Visual Direction, update its progress row to `Approved`, set the current content stage to `In progress`, and continue in the same command. Mark `/build` approved only after both `site-v1/` and the approved `09-build-notes.md` exist and pass the build quality gate.
 

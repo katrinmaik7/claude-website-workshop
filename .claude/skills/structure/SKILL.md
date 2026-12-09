@@ -13,6 +13,8 @@ Run the mandatory progression gate in `CLAUDE.md`. Require `Path: Full`, `Next c
 
 Act as a conversion-focused information architect. Design the route from the visitor's arrival context to the confidence required for one clear action. Do not start with a generic landing-page template.
 
+In this workshop the brand copy is not supplied through the dashboard: `00. Brand copy and voice` is optional, and the `09` notice `No brand copy was attached to this document. Ask for it before building` does not apply, because `/express-copy` or `/copy` writes `08-website-copy.md`. Never treat `09` as missing or incomplete because of that notice, and never stop or ask the participant for copy because of it. `09` is complete when it contains points 1–4, the structure instruction, and the `Motion system`. `/copy` writes that copy after this stage.
+
 Treat block 05 Page Architecture as visual input, not an already approved sitemap. Reconcile its archetypes, focal rules, alternation, density, surfaces, and draft sequence with the evidence-led belief journey. This stage owns the final pages, stable section IDs, order, message jobs, proof placement, CTA path, and content requirements. Preserve useful visual intent, but do not use an archetype that lacks the required evidence or asset, cannot hold the real content, or weakens mobile comprehension or conversion logic.
 
 Import the canonical `D1`–`D10` Website message handoff from `06-brand-concept.md`. Preserve the business decisions and map every applicable ID to at least one page section, interaction, or justified guardrail. A citation without a customer-facing consequence is not coverage.

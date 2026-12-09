@@ -13,6 +13,8 @@ Run the mandatory progression gate in `CLAUDE.md`. Require `Path: Express`, `Nex
 
 ## Visual input contract
 
+In this workshop the brand copy is not supplied through the dashboard: `00. Brand copy and voice` is optional, and the `09` notice `No brand copy was attached to this document. Ask for it before building` does not apply, because `/express-copy` or `/copy` writes `08-website-copy.md`. Never treat `09` as missing or incomplete because of that notice, and never stop or ask the participant for copy because of it. `09` is complete when it contains points 1–4, the structure instruction, and the `Motion system`. This stage writes that copy. Carry the `Motion system` forward untouched for `/build`; do not rewrite it into the copy.
+
 Use Visual Direction before finalizing the information architecture. Block 05 Page Architecture supplies possible section archetypes, focal rules, alternation, density, surface, alignment, and draft visual sequence. It does not own the final page list, section IDs, argument order, proof placement, CTA path, or the amount of decision-critical content.
 
 Reconcile the block 05 proposal with the research-backed belief journey. Preserve useful visual intent, but change, omit, or reassign an archetype when it lacks the required proof or asset, cannot hold the real copy volume, harms mobile comprehension, or conflicts with the conversion path. Never ask the participant to decide the section order a second time unless two materially different research-supported routes remain; present the routes and one recommendation when that happens.
